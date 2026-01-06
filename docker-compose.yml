@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: qwen3vl-document-parser:latest
+    image: tungedng2710/qwen3vl-document-parser:latest
     container_name: qwen3vl-api
     
     # GPU configuration

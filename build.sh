@@ -34,7 +34,7 @@ fi
 # Build the Docker image
 echo ""
 echo "Building Docker image..."
-docker build -t qwen3vl-document-parser:latest .
+docker build -t tungedng2710/qwen3vl-document-parser:latest .
 
 if [ $? -eq 0 ]; then
     echo ""
@@ -46,7 +46,7 @@ if [ $? -eq 0 ]; then
     echo "  docker-compose up -d"
     echo ""
     echo "Or using Docker CLI:"
-    echo "  docker run -d --gpus all -p 8000:8000 qwen3vl-document-parser:latest"
+    echo "  docker run -d --gpus all -p 8000:8000 tungedng2710/qwen3vl-document-parser:latest"
     echo ""
     echo "To test the API:"
     echo "  curl http://localhost:8000/"
