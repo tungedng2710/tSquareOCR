@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  qwen3vl-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: qwen3vl-document-parser:latest
+    container_name: qwen3vl-api
+    
+    # GPU configuration
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Port mapping
+    ports:
+      - "9892:8000"
+    
+    # Environment variables (override defaults if needed)
+    environment:
+      - MODEL_PATH=Qwen/Qwen3-VL-8B-Instruct
+      - LORA_PATH=/app/lora-checkpoint-grpo
+      - HOST=0.0.0.0
+      - PORT=8000
+      - TENSOR_PARALLEL_SIZE=1
+      - CUDA_VISIBLE_DEVICES=0
+    
+    # Volumes (optional: mount model cache to avoid re-downloading)
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

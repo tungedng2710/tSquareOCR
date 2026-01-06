@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation (keep only essential README)
+docs/
+*.md
+!README.md
+
+# Tests
+test/
+tests/
+*.test.py
+
+# Cache
+*.cache
+.cache/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Model outputs and checkpoints (except the one we need)
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.bin
+!lora-checkpoint-grpo/**
+
+# Data files
+data/
+*.csv
+*.json
+!lora-checkpoint-grpo/**/*.json
